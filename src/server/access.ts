@@ -34,6 +34,12 @@ export function registerLocalAccess(
   port: number,
   access: { key: string; desktop?: boolean; origin?: string; bearer?: boolean },
 ) {
+  const frameAncestors = (process.env.NOD_FRAME_ANCESTORS ?? '')
+    .split(/\s+/)
+    .filter((value) => /^https:\/\/[A-Za-z0-9.-]+(?::\d+)?$/.test(value));
+  const framePolicy = frameAncestors.length
+    ? `frame-ancestors 'self' ${frameAncestors.join(' ')}`
+    : "frame-ancestors 'none'";
   const desktop = access.desktop === true;
   const origin = access.origin ? new URL(access.origin) : undefined;
   const hosts = new Set(
@@ -83,7 +89,7 @@ export function registerLocalAccess(
       .header('X-Content-Type-Options', 'nosniff')
       .header('Referrer-Policy', 'no-referrer')
       .header('Cache-Control', 'no-store')
-      .header('Content-Security-Policy', "frame-ancestors 'none'");
+      .header('Content-Security-Policy', framePolicy);
     const path = request.url.split('?')[0];
     if (!hosts.has(request.headers.host || ''))
       return reply.code(403).send({ error: 'This host is not permitted.' });

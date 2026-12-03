@@ -3172,6 +3172,28 @@ test('a refused broker request keeps the broker status and only known codes', as
   }
 });
 
+test('local access allows only explicitly configured framing origins', async (t) => {
+  const app = Fastify();
+  t.after(() => app.close());
+  registerLocalAccess(app, 4310, { key: 'synthetic-owner-key' });
+  app.get('/', async () => 'ok');
+  const blocked = await app.inject('/');
+  assert.equal(blocked.headers['content-security-policy'], "frame-ancestors 'none'");
+
+  process.env.NOD_FRAME_ANCESTORS =
+    'https://dev2.os.dev.dropstudio.design https://nod.dropstudio.design javascript:alert(1) not-a-url';
+  t.after(() => delete process.env.NOD_FRAME_ANCESTORS);
+  const embedded = Fastify();
+  t.after(() => embedded.close());
+  registerLocalAccess(embedded, 4310, { key: 'synthetic-owner-key' });
+  embedded.get('/', async () => 'ok');
+  const allowed = await embedded.inject('/');
+  assert.equal(
+    allowed.headers['content-security-policy'],
+    "frame-ancestors 'self' https://dev2.os.dev.dropstudio.design https://nod.dropstudio.design",
+  );
+});
+
 test('hosted app connection bridge keeps browser proof on the configured origin', async (t) => {
   for (const [origin, service] of [
     ['https://nod.customer.example', 'gmail'],
