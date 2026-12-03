@@ -5,6 +5,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App, loadWorkspace } from './app';
 import { AppRoot } from './components/app-boundary';
+import { initializeDropOSPresentation } from './lib/dropos';
 import './components/dialog.css';
 import './styles.css';
 import './components/tabs.css';
@@ -17,6 +18,10 @@ import './components/connect-row.css';
 import './components/search-picker.css';
 import './components/action-menu.css';
 import './components/tooltip.css';
+import './dropos-tokens.css';
+import './dropos.css';
+
+initializeDropOSPresentation();
 
 let client: typeof import('./lib/analytics-client') | undefined;
 let surveysReady = false;

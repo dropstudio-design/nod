@@ -1,0 +1,121 @@
+:root[data-brand='dropos'] {
+  --white: #f6f7f8;
+  --black: #0f1729;
+  --gray-0: #fff;
+  --gray-10: #f6f7f8;
+  --gray-15: #edf0f4;
+  --gray-20: #e7eaef;
+  --gray-25: #dce1e8;
+  --gray-30: #c9d0db;
+  --gray-40: #9aa5b4;
+  --gray-50: #8b98a9;
+  --gray-60: #6b7889;
+  --gray-70: #59677a;
+  --gray-80: #45536a;
+  --gray-85: #33425a;
+  --gray-90: #1d2a3e;
+  --pink-10: #ffede3;
+  --pink-20: #ffd6c0;
+  --pink-30: #ffb18b;
+  --brand-pink: #e8430a;
+  --pink-70: #c43607;
+  --pink-80: #962805;
+  --background: var(--white);
+  --sidebar: #fff;
+  --accent: var(--pink-70);
+  --accent-soft: var(--pink-10);
+  --accent-border: var(--pink-30);
+  --primary: var(--brand-pink);
+  --primary-hover: #ffede3;
+  --primary-pressed: #ffd6c0;
+  --primary-foreground: #0f1729;
+  --chat-sent: #0f1729;
+  --chat-sent-foreground: #f6f7f8;
+  --ring: var(--brand-pink);
+  --selection: var(--pink-20);
+  --control-radius: 0;
+  --input-radius: 0;
+  --card-radius: 0;
+  --dialog-radius: 0;
+  --menu-radius: 0;
+  --menu-item-radius: 0;
+  --page-inline: 24px;
+  --chat-width: 880px;
+  --text-body: 14px;
+  --text-control: 13px;
+  --text-title: 28px;
+}
+
+:root[data-brand='dropos'] body,
+:root[data-brand='dropos'] button,
+:root[data-brand='dropos'] input,
+:root[data-brand='dropos'] textarea,
+:root[data-brand='dropos'] select {
+  font-family: 'Inter Variable', 'Geist', system-ui, sans-serif;
+}
+
+:root[data-brand='dropos'] h1,
+:root[data-brand='dropos'] h2,
+:root[data-brand='dropos'] h3 {
+  font-family: 'Archivo Variable', 'Inter Variable', 'Geist', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+:root[data-brand='dropos'] .message-user .message-body ::selection {
+  color: var(--chat-sent-foreground);
+}
+
+:root[data-brand='dropos'][data-theme='dark'] {
+  --white: #e8eef6;
+  --black: #0a0f16;
+  --gray-0: #111a24;
+  --gray-10: #16212d;
+  --gray-15: #1d2a3e;
+  --gray-20: #223049;
+  --gray-25: #2b3a4c;
+  --gray-30: #3a4b61;
+  --gray-40: #5d6e83;
+  --gray-50: #718399;
+  --gray-60: #8fa0b5;
+  --gray-70: #a6b5c6;
+  --gray-80: #c4cfdd;
+  --gray-85: #dbe3ed;
+  --gray-90: #e8eef6;
+  --sidebar: #111a24;
+  --primary: #ff9a1f;
+  --primary-hover: #3a2b20;
+  --primary-pressed: #533922;
+  --primary-foreground: #0a0f16;
+  --chat-sent: #e8eef6;
+  --chat-sent-foreground: #0a0f16;
+  --on-solid: #0a0f16;
+}
+
+:root[data-embed='panel'] .sidebar,
+:root[data-embed='panel'] .sidebar-edge,
+:root[data-embed='panel'] .desktop-toolbar,
+:root[data-embed='panel'] .desktop-titlebar,
+:root[data-embed='panel'] .settings-sidebar {
+  display: none;
+}
+
+:root[data-embed='panel'] .app-shell,
+:root[data-embed='panel'] .workspace-frame,
+:root[data-embed='panel'] .workspace-body,
+:root[data-embed='panel'] .main-workspace {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+}
+
+:root[data-embed='panel'] .main-workspace {
+  padding-top: 0;
+}
+
+:root[data-embed='panel'] .chat-page .conversation-scroll {
+  padding-top: 16px;
+}
+
+:root[data-embed='panel'] .account-settings {
+  grid-template-columns: minmax(0, 1fr);
+}
