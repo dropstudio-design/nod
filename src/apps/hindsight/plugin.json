@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hindsight",
+  "version": "1.0.0",
+  "description": "Read-only recall from the existing Obsidian/Hindsight memory banks.",
+  "license": "Apache-2.0",
+  "extensions": {
+    "io.n8n.nod": {
+      "app": "./io.n8n.nod/app.json"
+    }
+  },
+  "author": {
+    "name": "DropStudio",
+    "url": "https://github.com/dropstudio-design/nod"
+  }
+}
