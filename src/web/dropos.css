@@ -28,7 +28,7 @@
   --primary: var(--brand-pink);
   --primary-hover: #ffede3;
   --primary-pressed: #ffd6c0;
-  --primary-foreground: #0f1729;
+  --primary-foreground: #fff;
   --chat-sent: #0f1729;
   --chat-sent-foreground: #f6f7f8;
   --ring: var(--brand-pink);
@@ -65,32 +65,6 @@
   color: var(--chat-sent-foreground);
 }
 
-:root[data-brand='dropos'][data-theme='dark'] {
-  --white: #e8eef6;
-  --black: #0a0f16;
-  --gray-0: #111a24;
-  --gray-10: #16212d;
-  --gray-15: #1d2a3e;
-  --gray-20: #223049;
-  --gray-25: #2b3a4c;
-  --gray-30: #3a4b61;
-  --gray-40: #5d6e83;
-  --gray-50: #718399;
-  --gray-60: #8fa0b5;
-  --gray-70: #a6b5c6;
-  --gray-80: #c4cfdd;
-  --gray-85: #dbe3ed;
-  --gray-90: #e8eef6;
-  --sidebar: #111a24;
-  --primary: #ff9a1f;
-  --primary-hover: #3a2b20;
-  --primary-pressed: #533922;
-  --primary-foreground: #0a0f16;
-  --chat-sent: #e8eef6;
-  --chat-sent-foreground: #0a0f16;
-  --on-solid: #0a0f16;
-}
-
 :root[data-embed='panel'] .sidebar,
 :root[data-embed='panel'] .sidebar-edge,
 :root[data-embed='panel'] .desktop-toolbar,
@@ -118,4 +92,43 @@
 
 :root[data-embed='panel'] .account-settings {
   grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-brand='dropos'] {
+  color-scheme: light;
+}
+
+:root[data-brand='dropos'] body {
+  color: #0f1729;
+  background: #f6f7f8;
+}
+
+:root[data-brand='dropos'] :is(h1, h2, h3, h4, p, span, label, button, a, td, th, li) {
+  --foreground: #0f1729;
+}
+
+:root[data-brand='dropos'] :is(.message-user .message-body, .message-user .message-body *) {
+  color: #f6f7f8;
+}
+
+:root[data-brand='dropos']
+  :is(button, .button, .button-primary, .primary-button)[class*='primary'] {
+  color: #fff;
+}
+
+:root[data-brand='dropos'] :is(.highlight, mark, [class*='highlight'], [class*='highlight'] *) {
+  background: #ffede3;
+  color: #962805;
+}
+
+:root[data-brand='dropos'] :is(code, pre, .token, .token *) {
+  color: #45536a;
+}
+
+:root[data-brand='dropos'] :is(.message-user code, .message-user pre, .message-user .token) {
+  color: #e8eef6;
+}
+
+:root[data-brand='dropos'] {
+  color-scheme: light;
 }
