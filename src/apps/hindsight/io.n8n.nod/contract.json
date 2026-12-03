@@ -1,0 +1,17 @@
+{
+  "$schema": "https://nod.n8n.io/docs/schemas/apps/v1/contract.schema.json",
+  "type": "http",
+  "source": "https://github.com/dropstudio-design/nod/tree/dropos-integration/src/apps/hindsight",
+  "request": {
+    "method": "POST",
+    "path": "hindsight/recall",
+    "body": {
+      "bank": "dropstudio",
+      "query": "DropStudio",
+      "budget": "low",
+      "max_tokens": 256
+    }
+  },
+  "annotations": { "readOnlyHint": true },
+  "output": { "results": [] }
+}
