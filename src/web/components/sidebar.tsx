@@ -1,6 +1,8 @@
 import { type Ref, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { LayoutGrid, Moon, Settings, Sun } from './icons';
+import { Brain, LayoutGrid, Moon, Settings, Sun } from './icons';
 import { BrandMark } from './brand';
+import { DropOSRailFooter } from './dropos';
+import { isDropOSBrand } from '../lib/dropos';
 import { Tooltip } from './tooltip';
 import { desktopSettingsAvailable } from '../lib/desktop';
 import type { AccountControls } from './account-menu';
@@ -33,6 +35,17 @@ export function Sidebar({
 }) {
   const [hints, setHints] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const dropos = isDropOSBrand();
+  const navItems = dropos
+    ? [
+        sidebarItems[0],
+        { ...sidebarItems[1], label: 'Work' },
+        sidebarItems[2],
+        { path: '/settings/memory', label: 'Memory', key: '7', icon: Brain },
+        sidebarItems[5],
+        sidebarItems[4],
+      ]
+    : sidebarItems;
   const unreadLabel =
     unreadCount > 99
       ? 'More than 99 unread messages'
@@ -204,7 +217,7 @@ export function Sidebar({
         <a
           href="/"
           className="brand"
-          aria-label="Nod"
+          aria-label={dropos ? 'DropOS Nod' : 'Nod'}
           onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
@@ -212,7 +225,14 @@ export function Sidebar({
           }}
         >
           <BrandMark />
-          <span>Nod</span>
+          {dropos ? (
+            <span className="dropos-brand-lockup">
+              <strong>DROPOS</strong>
+              <span>NOD / INTERNAL</span>
+            </span>
+          ) : (
+            <span>Nod</span>
+          )}
         </a>
       </div>
       <nav className="main-nav" aria-label="Main navigation" id="sidebar-navigation">
@@ -236,7 +256,7 @@ export function Sidebar({
             links[next]?.focus();
           }}
         >
-          {sidebarItems.map((item) => {
+          {navItems.map((item) => {
             const Icon = item.icon;
             const label = desktop ? shortcutLabel(item.key, mac) : undefined;
             return (
@@ -325,7 +345,7 @@ export function Sidebar({
         >
           <div className="mobile-sheet-body" tabIndex={-1}>
             <nav className="mobile-sections" aria-label="Sections">
-              {sidebarItems.map((item) => {
+              {navItems.map((item) => {
                 const Icon = item.icon;
                 return (
                   <a
@@ -411,6 +431,7 @@ export function Sidebar({
           </Tooltip>
         )}
       </div>
+      {dropos && <DropOSRailFooter />}
     </aside>
   );
 }

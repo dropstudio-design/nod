@@ -1,3 +1,25 @@
+@font-face {
+  font-family: 'Archivo Variable';
+  src: url('/fonts/Archivo-Variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/fonts/Inter-Variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root[data-brand='dropos'] {
   --white: #f6f7f8;
   --black: #0f1729;
@@ -21,13 +43,35 @@
   --pink-70: #c43607;
   --pink-80: #962805;
   --background: var(--white);
-  --sidebar: #fff;
+  --canvas: var(--background);
+  --sidebar: var(--dropos-night);
+  --surface: var(--dropos-panel);
+  --surface-overlay: var(--dropos-panel);
+  --surface-subtle: var(--dropos-paper);
+  --surface-inset: var(--dropos-track);
+  --foreground: var(--dropos-ink);
+  --text-secondary: var(--dropos-gray);
+  --muted-foreground: var(--dropos-gray);
+  --placeholder: var(--dropos-gray);
+  --control: var(--dropos-track);
+  --control-hover: var(--dropos-paper);
+  --control-active: var(--dropos-line);
+  --input-background: var(--dropos-panel);
+  --input: var(--dropos-line);
+  --input-hover: var(--dropos-faint);
+  --border: var(--dropos-line);
+  --nav-hover: var(--dropos-night-panel);
+  --on-solid: var(--dropos-white);
+  --error: var(--dropos-red);
+  --success: var(--dropos-green);
+  --warning: var(--dropos-amber);
+  --shadow-composer: none;
   --accent: var(--pink-70);
   --accent-soft: var(--pink-10);
   --accent-border: var(--pink-30);
-  --primary: var(--brand-pink);
-  --primary-hover: #ffede3;
-  --primary-pressed: #ffd6c0;
+  --primary: var(--pink-70);
+  --primary-hover: #c43607;
+  --primary-pressed: #962805;
   --primary-foreground: #fff;
   --chat-sent: #0f1729;
   --chat-sent-foreground: #f6f7f8;
@@ -40,10 +84,11 @@
   --menu-radius: 0;
   --menu-item-radius: 0;
   --page-inline: 24px;
-  --chat-width: 880px;
-  --text-body: 14px;
-  --text-control: 13px;
-  --text-title: 28px;
+  --chat-width: 960px;
+  --page-width: 1184px;
+  --text-body: 15px;
+  --text-control: 14px;
+  --text-title: 32px;
 }
 
 :root[data-brand='dropos'] body,
@@ -99,36 +144,670 @@
 }
 
 :root[data-brand='dropos'] body {
-  color: #0f1729;
-  background: #f6f7f8;
-}
-
-:root[data-brand='dropos'] :is(h1, h2, h3, h4, p, span, label, button, a, td, th, li) {
-  --foreground: #0f1729;
+  color: var(--dropos-ink);
+  background: var(--dropos-paper);
 }
 
 :root[data-brand='dropos'] :is(.message-user .message-body, .message-user .message-body *) {
-  color: #f6f7f8;
+  color: var(--dropos-paper);
 }
 
 :root[data-brand='dropos']
   :is(button, .button, .button-primary, .primary-button)[class*='primary'] {
-  color: #fff;
+  color: var(--dropos-white);
 }
 
 :root[data-brand='dropos'] :is(.highlight, mark, [class*='highlight'], [class*='highlight'] *) {
-  background: #ffede3;
-  color: #962805;
+  background: var(--dropos-pink-10, #ffede3);
+  color: var(--dropos-accent);
 }
 
 :root[data-brand='dropos'] :is(code, pre, .token, .token *) {
-  color: #45536a;
+  color: var(--dropos-gray);
 }
 
 :root[data-brand='dropos'] :is(.message-user code, .message-user pre, .message-user .token) {
-  color: #e8eef6;
+  color: var(--dropos-night-text);
 }
 
-:root[data-brand='dropos'] {
-  color-scheme: light;
+:root[data-brand='dropos'] .button-primary:not(:disabled) {
+  background: var(--dropos-accent);
+  color: var(--dropos-white);
+}
+
+:root[data-brand='dropos'] .button-primary:hover:not(:disabled) {
+  background: #962805;
+  color: var(--dropos-white);
+}
+
+:root[data-brand='dropos'] .sidebar {
+  isolation: isolate;
+  width: 216px;
+  padding: 0 12px 16px;
+  overflow: hidden;
+  color: var(--dropos-night-text);
+  background: var(--dropos-night);
+  border-right: 1px solid var(--dropos-night-line);
+}
+
+:root[data-brand='dropos'] .sidebar::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #0a1e7a,
+    var(--dropos-cold) 30%,
+    #00c2e0 52%,
+    var(--dropos-hot-peak) 78%,
+    var(--dropos-accent)
+  );
+}
+
+:root[data-brand='dropos'] .sidebar::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px 0 0;
+  opacity: 0.32;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='216' height='320' viewBox='0 0 216 320'%3E%3Cg fill='none' stroke='%232B3A4C' stroke-width='.8'%3E%3Cpath d='M-30 34C30 4 64 80 126 46s96-8 132 22'/%3E%3Cpath d='M-28 50C28 22 70 96 130 62s90-4 126 24'/%3E%3Cpath d='M-24 68C34 40 72 112 134 80s86 0 122 24'/%3E%3Cpath d='M-32 176c58-38 94 22 142-4s88-32 140 8'/%3E%3Cpath d='M-34 194c62-38 96 24 146-2s84-28 138 10'/%3E%3Cpath d='M-36 214c64-40 98 24 150-2s82-26 136 12'/%3E%3Cpath d='M-24 282c42-30 82-12 112-42s82-28 148 12'/%3E%3Cpath d='M-26 302c44-30 84-10 116-40s80-26 146 12'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  pointer-events: none;
+}
+
+:root[data-brand='dropos'] .sidebar > * {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-brand='dropos'] .sidebar-header {
+  min-height: 112px;
+  align-items: flex-start;
+  padding: 28px 0 0;
+}
+
+:root[data-brand='dropos'] .sidebar .brand {
+  height: auto;
+  padding: 0 12px;
+  color: var(--dropos-night-text);
+}
+
+:root[data-brand='dropos'] .sidebar .brand > .brand-glyph {
+  display: none;
+}
+
+:root[data-brand='dropos'] .dropos-brand-lockup {
+  display: grid;
+  gap: 9px;
+  overflow: visible;
+  line-height: 1;
+}
+
+:root[data-brand='dropos'] .dropos-brand-lockup strong {
+  font-family: 'Archivo Variable', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+:root[data-brand='dropos'] .dropos-brand-lockup > span {
+  color: var(--dropos-muted-night);
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+:root[data-brand='dropos'] .main-nav {
+  position: static;
+  inset: auto;
+  display: block;
+  margin: 14px 0 32px;
+  transform: none;
+}
+
+:root[data-brand='dropos'] .main-nav ul {
+  gap: 2px;
+}
+
+:root[data-brand='dropos'] .sidebar .nav-link {
+  min-height: 54px;
+  gap: 16px;
+  padding: 0 12px;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  color: var(--dropos-muted-night);
+  font-family: 'Archivo Variable', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+:root[data-brand='dropos'] .sidebar .nav-link > .nav-icon,
+:root[data-brand='dropos'] .sidebar .nav-link > svg {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  color: var(--dropos-muted-night);
+}
+
+:root[data-brand='dropos'] .sidebar .nav-link:hover {
+  color: var(--dropos-night-text);
+  background: var(--dropos-night-panel);
+}
+
+:root[data-brand='dropos'] .sidebar .nav-link-active,
+:root[data-brand='dropos'] .sidebar .nav-link-active:hover {
+  border-left-color: var(--dropos-hot);
+  color: var(--dropos-night-text);
+  background: var(--dropos-night-panel);
+}
+
+:root[data-brand='dropos'] .sidebar .nav-link-active svg,
+:root[data-brand='dropos'] .sidebar .nav-link:hover svg {
+  color: var(--dropos-hot);
+}
+
+:root[data-brand='dropos'] .sidebar-bottom {
+  padding-top: 12px;
+  border-top: 1px solid var(--dropos-night-line);
+}
+
+:root[data-brand='dropos'] .dropos-rail-footer {
+  margin: 14px 12px 0;
+  color: var(--dropos-muted-night);
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+:root[data-brand='dropos'] .sidebar-collapsed .sidebar {
+  width: 80px;
+  padding-inline: 8px;
+}
+
+:root[data-brand='dropos'] .sidebar-collapsed .sidebar .brand {
+  padding-inline: 8px;
+}
+
+:root[data-brand='dropos'] .sidebar-collapsed .sidebar .brand > .brand-glyph {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  color: var(--dropos-hot);
+}
+
+:root[data-brand='dropos'] .sidebar-collapsed .dropos-brand-lockup,
+:root[data-brand='dropos'] .sidebar-collapsed .dropos-rail-footer {
+  display: none;
+}
+
+:root[data-brand='dropos'] .sidebar-collapsed .sidebar .nav-link {
+  justify-content: center;
+  padding-inline: 8px;
+}
+
+:root[data-brand='dropos'] .dropos-workspace-header {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 112px;
+  padding: 24px 32px 20px;
+  border-bottom: 1px solid var(--dropos-line);
+  background: var(--dropos-panel);
+}
+
+:root[data-brand='dropos'] .dropos-workspace-heading {
+  min-width: 0;
+}
+
+:root[data-brand='dropos'] .dropos-eyebrow,
+:root[data-brand='dropos'] .dropos-system-state,
+:root[data-brand='dropos'] .dropos-approval-note {
+  color: var(--dropos-gray);
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+:root[data-brand='dropos'] .dropos-workspace-header :is(h1, h2) {
+  margin-top: 10px;
+  color: var(--dropos-ink);
+  font-family: 'Archivo Variable', sans-serif;
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+:root[data-brand='dropos'] .dropos-system-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 4px;
+  white-space: nowrap;
+}
+
+:root[data-brand='dropos'] .dropos-system-state > span {
+  width: 6px;
+  height: 6px;
+  background: var(--dropos-green);
+}
+
+:root[data-brand='dropos'] .dropos-workspace-intro {
+  max-width: 660px;
+  margin-top: 10px;
+  color: var(--dropos-gray);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+:root[data-brand='dropos'] .main-workspace {
+  background: var(--dropos-paper);
+}
+
+:root[data-brand='dropos'] .conversation-column {
+  max-width: var(--chat-width);
+  padding-inline: 32px;
+}
+
+:root[data-brand='dropos'] .chat-page .conversation-scroll {
+  padding-top: 16px;
+}
+
+:root[data-brand='dropos'] .chat-page .message-user .message-content {
+  padding: 14px 18px 6px;
+  border: 1px solid var(--dropos-ink);
+  border-radius: 0;
+  background: var(--dropos-ink);
+}
+
+:root[data-brand='dropos'] .chat-page .message-assistant .message-content {
+  max-width: min(94%, 78ch);
+}
+
+:root[data-brand='dropos'] .chat-page .message-text {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+:root[data-brand='dropos'] .chat-page .chat-bottom {
+  margin-top: 0;
+  padding-bottom: 20px;
+}
+
+:root[data-brand='dropos'] .composer {
+  min-height: 72px;
+  border: 1px solid var(--dropos-line);
+  border-radius: 0;
+  background: var(--dropos-panel);
+  box-shadow: none;
+}
+
+:root[data-brand='dropos'] .composer:focus-within {
+  border-color: var(--dropos-ink);
+  box-shadow: 0 0 0 1px var(--dropos-ink);
+}
+
+:root[data-brand='dropos'] .composer-editor {
+  font-size: 14px;
+}
+
+:root[data-brand='dropos'] .composer-right > .button:last-child {
+  border-radius: 0;
+  background: var(--dropos-ink);
+  color: var(--dropos-white);
+}
+
+:root[data-brand='dropos'] .composer .stop-button {
+  width: auto;
+  min-width: 66px;
+  gap: 6px;
+  padding-inline: 10px;
+  border: 1px solid var(--dropos-line);
+  border-radius: 0;
+  color: var(--dropos-ink);
+}
+
+:root[data-brand='dropos'] .composer .stop-button::after {
+  content: 'STOP';
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+:root[data-brand='dropos'] .dropos-welcome {
+  width: 100%;
+  padding: 24px 0 48px;
+}
+
+:root[data-brand='dropos'] .dropos-suggestion-list {
+  border-top: 1px solid var(--dropos-line);
+}
+
+:root[data-brand='dropos'] .dropos-suggestion {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 20px;
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  min-height: 96px;
+  padding: 20px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--dropos-line);
+  border-radius: 0;
+  color: var(--dropos-ink);
+  background: transparent;
+  text-align: left;
+}
+
+:root[data-brand='dropos'] .dropos-suggestion:hover {
+  background: var(--dropos-panel);
+}
+
+:root[data-brand='dropos'] .dropos-suggestion:hover > svg {
+  color: var(--dropos-accent);
+}
+
+:root[data-brand='dropos'] .dropos-suggestion-number {
+  padding-top: 4px;
+  color: var(--pink-70);
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 10px;
+}
+
+:root[data-brand='dropos'] .dropos-suggestion-copy {
+  display: grid;
+  gap: 8px;
+}
+
+:root[data-brand='dropos'] .dropos-suggestion-copy strong {
+  font-family: 'Archivo Variable', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+:root[data-brand='dropos'] .dropos-suggestion-copy > span {
+  color: var(--dropos-gray);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:root[data-brand='dropos'] .dropos-approval-note {
+  margin-top: 40px;
+}
+
+:root[data-brand='dropos'] .action-card,
+:root[data-brand='dropos'] .task-stack-card,
+:root[data-brand='dropos'] .saved-plan,
+:root[data-brand='dropos'] .integration-card,
+:root[data-brand='dropos'] .connect-row {
+  border-color: var(--dropos-line);
+  border-radius: 0;
+  background: var(--dropos-panel);
+  box-shadow: none;
+}
+
+:root[data-brand='dropos'] .action-card {
+  border-left: 3px solid var(--dropos-accent);
+}
+
+:root[data-brand='dropos'] .action-card-title {
+  font-family: 'Archivo Variable', sans-serif;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+:root[data-brand='dropos'] .action-card-status,
+:root[data-brand='dropos'] .saved-plan-status {
+  border-radius: 0;
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+:root[data-brand='dropos'] .content-page.secondary-page {
+  max-width: 1280px;
+  padding-top: 28px;
+}
+
+:root[data-brand='dropos'] .secondary-page .secondary-heading {
+  min-height: 48px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--dropos-line);
+}
+
+:root[data-brand='dropos'] .secondary-page .secondary-heading h1 {
+  font-size: 24px;
+  font-weight: 650;
+}
+
+:root[data-brand='dropos'] .button,
+:root[data-brand='dropos'] .input,
+:root[data-brand='dropos'] .notice,
+:root[data-brand='dropos'] .menu,
+:root[data-brand='dropos'] .dialog-content {
+  border-radius: 0;
+}
+
+:root[data-brand='dropos'] .server-access,
+:root[data-brand='dropos'] .onboarding {
+  font-family: 'Inter Variable', sans-serif;
+}
+
+:root[data-brand='dropos'] .server-access {
+  padding: 32px;
+  border: 1px solid var(--dropos-line);
+  border-top: 4px solid var(--dropos-accent);
+  background: var(--dropos-panel);
+}
+
+:root[data-brand='dropos'] .server-access-header {
+  justify-items: start;
+  text-align: left;
+}
+
+:root[data-brand='dropos'] .ob {
+  background: var(--dropos-paper);
+}
+
+:root[data-brand='dropos'] .ob-header {
+  position: relative;
+  border-top: 4px solid var(--dropos-accent);
+  border-bottom: 1px solid var(--dropos-night-line);
+  background: var(--dropos-night);
+  color: var(--dropos-night-text);
+}
+
+:root[data-brand='dropos'] .ob-brand {
+  font-family: 'Archivo Variable', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:root[data-brand='dropos'] .ob-dots > span,
+:root[data-brand='dropos'] .ob-dots > span[data-state='current'] {
+  border-radius: 0;
+}
+
+:root[data-brand='dropos'] .ob-message-content,
+:root[data-brand='dropos'] .ob-join-card,
+:root[data-brand='dropos'] .ob-personal-choice {
+  border-radius: 0;
+}
+
+:root[data-brand='dropos'] .ob-next {
+  border-radius: 0;
+  background: var(--dropos-ink);
+  color: var(--dropos-white);
+}
+
+:root[data-brand='dropos']:not([data-embed='panel']) .settings-page {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--dropos-paper);
+}
+
+:root[data-brand='dropos'] .settings-nav-item {
+  border-radius: 0;
+}
+
+:root[data-brand='dropos'] .settings-nav-item[aria-current='location'] {
+  border-left: 2px solid var(--dropos-accent);
+  background: var(--dropos-panel);
+}
+
+@media (min-width: 641px) {
+  :root[data-brand='dropos']:not([data-embed='panel']) .settings-sidebar {
+    display: none;
+  }
+  :root[data-brand='dropos']:not([data-embed='panel']) .account-settings-body {
+    max-width: 1180px;
+    padding-inline: 32px;
+  }
+}
+
+:root[data-embed='panel'] .workspace-frame,
+:root[data-embed='panel'] .workspace-body,
+:root[data-embed='panel'] .main-workspace {
+  height: auto;
+  flex: 1;
+}
+
+:root[data-embed='panel'] .app-shell {
+  height: 100dvh;
+}
+
+:root[data-embed='panel'] .dropos-workspace-header {
+  min-height: 142px;
+  padding: 24px 32px 18px;
+}
+
+:root[data-embed='panel'] .dropos-workspace-header :is(h1, h2) {
+  font-size: 28px;
+}
+
+:root[data-embed='panel'] .dropos-system-state {
+  display: none;
+}
+
+:root[data-embed='panel'] .conversation-column {
+  max-width: none;
+}
+
+:root[data-embed='panel'] .chat-page .chat-bottom {
+  padding-bottom: 16px;
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  :root[data-brand='dropos'] .sidebar {
+    width: 184px;
+  }
+  :root[data-brand='dropos'] .dropos-workspace-header {
+    padding-inline: 24px;
+  }
+  :root[data-brand='dropos'] .dropos-workspace-header :is(h1, h2) {
+    font-size: 26px;
+  }
+  :root[data-brand='dropos'] .conversation-column {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root[data-brand='dropos'] .app-shell .sidebar {
+    width: 100%;
+    height: 56px;
+    min-height: 56px;
+    flex: none;
+    padding: calc(4px + env(safe-area-inset-top)) 12px 4px;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--dropos-night-line);
+  }
+  :root[data-brand='dropos'] .app-shell .sidebar > .sidebar-header,
+  :root[data-brand='dropos'] .app-shell .main-nav,
+  :root[data-brand='dropos'] .app-shell .sidebar-bottom,
+  :root[data-brand='dropos'] .app-shell .dropos-rail-footer {
+    display: none;
+  }
+  :root[data-brand='dropos'] .app-shell .mobile-top-bar {
+    display: flex;
+  }
+  :root[data-brand='dropos'] .sidebar::after {
+    background-size: 216px 320px;
+  }
+  :root[data-brand='dropos'] .mobile-chat-link,
+  :root[data-brand='dropos'] .mobile-menu-trigger {
+    border-radius: 0;
+    color: var(--dropos-night-text);
+  }
+  :root[data-brand='dropos'] .mobile-chat-link .brand-glyph {
+    color: var(--dropos-hot);
+  }
+  :root[data-brand='dropos'] .mobile-sheet {
+    border-radius: 0;
+    background: var(--dropos-night);
+    color: var(--dropos-night-text);
+  }
+  :root[data-brand='dropos'] .mobile-section,
+  :root[data-brand='dropos'] .mobile-sheet-actions button {
+    color: var(--dropos-night-text);
+  }
+  :root[data-brand='dropos'] .dropos-workspace-header {
+    min-height: 100px;
+    padding: 20px 16px 16px;
+  }
+  :root[data-brand='dropos'] .dropos-workspace-header :is(h1, h2) {
+    margin-top: 8px;
+    font-size: 24px;
+  }
+  :root[data-brand='dropos'] .dropos-system-state {
+    display: none;
+  }
+  :root[data-brand='dropos'] .conversation-column {
+    padding-inline: 16px;
+  }
+  :root[data-brand='dropos'] .dropos-workspace-intro {
+    font-size: 12px;
+  }
+  :root[data-embed='panel'] .dropos-workspace-header {
+    min-height: 132px;
+    padding: 18px 16px 14px;
+  }
+  :root[data-embed='panel'] .dropos-workspace-header :is(h1, h2) {
+    font-size: 23px;
+  }
+  :root[data-brand='dropos'] .dropos-welcome {
+    padding-top: 12px;
+  }
+  :root[data-brand='dropos'] .dropos-suggestion {
+    min-height: 88px;
+    padding-block: 16px;
+  }
+  :root[data-brand='dropos'] .dropos-suggestion-copy strong {
+    font-size: 15px;
+  }
+  :root[data-brand='dropos'] .dropos-approval-note {
+    margin-top: 24px;
+    line-height: 1.6;
+  }
+  :root[data-brand='dropos'] .chat-page .chat-bottom {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-brand='dropos'] .sidebar::after {
+    opacity: 0.2;
+  }
 }

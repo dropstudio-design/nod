@@ -51,6 +51,7 @@ export function registerLocalAccess(
   );
   const expected = Buffer.from(access.key);
   const cookie = accessCookie(port);
+  const cookieSameSite = origin?.protocol === 'https:' && frameAncestors.length ? 'None' : 'Strict';
   const matches = (value: unknown) => {
     const actual = typeof value === 'string' ? Buffer.from(value) : undefined;
     return !!actual && actual.length === expected.length && timingSafeEqual(actual, expected);
@@ -172,7 +173,7 @@ export function registerLocalAccess(
       return reply
         .header(
           'Set-Cookie',
-          `${cookie}=${access.key}; Path=/; HttpOnly; SameSite=Strict; Max-Age=34560000${origin?.protocol === 'https:' ? '; Secure' : ''}`,
+          `${cookie}=${access.key}; Path=/; HttpOnly; SameSite=${cookieSameSite}; Max-Age=34560000${origin?.protocol === 'https:' ? '; Secure' : ''}`,
         )
         .code(204)
         .send();

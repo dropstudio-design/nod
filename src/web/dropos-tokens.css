@@ -1,0 +1,28 @@
+:root[data-brand='dropos'] {
+  --dropos-paper: #f6f7f8;
+  --dropos-white: #ffffff;
+  --dropos-ink: #0f1729;
+  --dropos-gray: #59677a;
+  --dropos-faint: #8b98a9;
+  --dropos-line: #dce1e8;
+  --dropos-track: #edf0f4;
+  --dropos-accent: #e8430a;
+  --dropos-red: #b42318;
+  --dropos-green: #10805e;
+  --dropos-amber: #a85e00;
+  --dropos-cold: #1e5bff;
+  --dropos-night: #0a0f16;
+  --dropos-muted-dark: #8fa0b5;
+  --dropos-display: Archivo;
+  --dropos-body: Inter;
+  --dropos-mono: JetBrains Mono;
+  --dropos-bg: #f6f7f8;
+  --dropos-panel: #ffffff;
+  --dropos-navy: #0f1729;
+  --dropos-night-panel: #16212d;
+  --dropos-night-line: #2b3a4c;
+  --dropos-hot: #ff9a1f;
+  --dropos-hot-peak: #ffc300;
+  --dropos-night-text: #e8eef6;
+  --dropos-muted-night: #8fa0b5;
+}

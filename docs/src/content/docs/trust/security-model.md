@@ -87,6 +87,7 @@ Only the server holds keys and decides what runs. The model, the workspace and a
 - Loopback isn't treated as identity. Local `/api` requests need the owner key from `NOD_DATA_ROOT/access-key`, or the local desktop app's per-launch token. A self-hosted server uses `NOD_AUTH_TOKEN`, presented by desktop clients as a bearer token and exchanged for an access cookie by web clients. Verified webhooks, OAuth callbacks that carry exactly one well-formed state, the key exchange and the privacy notice don't require the owner's access cookie.
 - Server app sign-in pages use a separate, expiring capability issued when an authenticated owner starts a connection. They don't require the owner's access cookie. Each page opens once, binds the connection to a private browser key, and accepts messages only from its own sign-in window at the connection service's exact origin. The capability grants no access to other API routes.
 - Network access requires an explicit server token and HTTPS. The server checks the request's host and browser origin against its configured public address.
+- A hosted HTTPS server with explicit `NOD_FRAME_ANCESTORS` issues its access cookie with `Secure; SameSite=None` so an allowed parent can retain the authenticated iframe session. Without that configuration, the cookie remains `SameSite=Strict`. Framing changes neither the token exchange nor host, Origin and cross-site request checks.
 
 ## Limits
 

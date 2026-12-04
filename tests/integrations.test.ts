@@ -3192,6 +3192,22 @@ test('local access allows only explicitly configured framing origins', async (t)
     allowed.headers['content-security-policy'],
     "frame-ancestors 'self' https://dev2.os.dev.dropstudio.design https://nod.dropstudio.design",
   );
+
+  const hosted = Fastify();
+  t.after(() => hosted.close());
+  registerLocalAccess(hosted, 4310, {
+    key: 'synthetic-owner-key',
+    origin: 'https://nod.dropstudio.design',
+  });
+  const signedIn = await hosted.inject({
+    method: 'POST',
+    url: '/api/access',
+    headers: { host: 'nod.dropstudio.design' },
+    payload: { key: 'synthetic-owner-key' },
+  });
+  assert.equal(signedIn.statusCode, 204);
+  assert.match(String(signedIn.headers['set-cookie']), /SameSite=None/);
+  assert.match(String(signedIn.headers['set-cookie']), /; Secure(?:;|$)/);
 });
 
 test('hosted app connection bridge keeps browser proof on the configured origin', async (t) => {

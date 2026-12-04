@@ -17,6 +17,8 @@ import { ChatSkeleton } from './components/startup';
 import { SetupProgress } from './components/setup-progress';
 import { ServerAccess } from './components/server-access';
 import { Sidebar } from './components/sidebar';
+import { DropOSWorkspaceHeader } from './components/dropos';
+import { isDropOSBrand, signalDropOSReady } from './lib/dropos';
 import { DesktopToolbar } from './components/desktop-toolbar';
 import { ComputerNotice } from './components/computer-notice';
 import { DesktopUpdateToast } from './components/desktop-update-toast';
@@ -119,7 +121,11 @@ function Workspace({
   useSleepNotice(Boolean(state?.sleepNotice));
   useSavedDateFormat();
   useBrowserTimeZone();
-  const [collapsed, setCollapsed] = useState(() => readUiPreference('nod.sidebar') !== 'expanded');
+  const dropos = isDropOSBrand();
+  useEffect(() => signalDropOSReady(), []);
+  const [collapsed, setCollapsed] = useState(() =>
+    dropos ? false : readUiPreference('nod.sidebar') !== 'expanded',
+  );
   const [toolbarActions, setToolbarActions] = useState<HTMLDivElement | null>(null);
   const [mobileActions, setMobileActions] = useState<HTMLDivElement | null>(null);
   const [mobileHeader, setMobileHeader] = useState(
@@ -204,7 +210,7 @@ function Workspace({
         Skip to content
       </a>
       {desktopSettingsAvailable() && <DesktopToolbar actionsRef={setToolbarActions} />}
-      {!settingsPage(path) && (
+      {(!settingsPage(path) || dropos) && (
         <Sidebar
           path={path}
           unreadCount={unread.count}
@@ -226,7 +232,10 @@ function Workspace({
         />
       )}
       <div className="workspace-frame">
-        {!settingsPage(path) && <SidebarToggle collapsed={collapsed} onToggle={toggleSidebar} />}
+        {(!settingsPage(path) || dropos) && (
+          <SidebarToggle collapsed={collapsed} onToggle={toggleSidebar} />
+        )}
+        <DropOSWorkspaceHeader path={path} name={session.user?.name ?? ''} />
         <div className="workspace-body">
           <main id="workspace" className="main-workspace" tabIndex={-1}>
             <div className="chat-route" hidden={path !== '/'}>
