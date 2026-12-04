@@ -17,7 +17,8 @@ const titles: Record<string, string> = {
 function greeting(name: string) {
   const hour = new Date().getHours();
   const period = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
-  const firstName = name.trim().split(/\s+/)[0];
+  const candidate = name.trim().split(/\s+/)[0] ?? '';
+  const firstName = /^(you|user|owner)$/i.test(candidate) ? '' : candidate;
   return `Good ${period}${firstName ? `, ${firstName}` : ''}.`;
 }
 

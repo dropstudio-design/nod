@@ -457,7 +457,7 @@
   font-size: 14px;
 }
 
-:root[data-brand='dropos'] .composer-right > .button:last-child {
+:root[data-brand='dropos'] .composer-right > .button[type='submit'] {
   border-radius: 0;
   background: var(--dropos-ink);
   color: var(--dropos-white);
@@ -803,6 +803,14 @@
   }
   :root[data-brand='dropos'] .chat-page .chat-bottom {
     padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  :root[data-brand='dropos'] .composer .stop-button {
+    min-width: 36px;
+    width: 36px;
+    padding-inline: 0;
+  }
+  :root[data-brand='dropos'] .composer .stop-button::after {
+    content: none;
   }
 }
 
