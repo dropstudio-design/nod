@@ -19,6 +19,8 @@ import { usePageData } from './hooks/use-page-data';
 import { Button, Notice } from './components/ui';
 import { ChatSkeleton } from './components/startup';
 import { Sidebar } from './components/sidebar';
+import { DropOSWorkspaceHeader } from './components/dropos';
+import { isDropOSBrand, signalDropOSReady } from './lib/dropos';
 import { PageHeader } from './components/page-title';
 import { useSleepNotice } from './components/sleep-notice';
 import { navigate, replaceNavigation, sidebarItems } from './lib/navigation';
@@ -160,8 +162,10 @@ export default function WorkspaceView({
   useSleepNotice(Boolean(state?.sleepNotice));
   useSavedDateFormat();
   useBrowserTimeZone();
+  const dropos = isDropOSBrand();
+  useEffect(() => signalDropOSReady(), []);
   const [panelHidden, setPanelHidden] = useState(
-    () => readUiPreference('nod.side-panel') === 'hidden',
+    () => !dropos && readUiPreference('nod.side-panel') === 'hidden',
   );
   const [mainTools, setMainTools] = useState<HTMLDivElement | null>(null);
   const [chatVisited, setChatVisited] = useState(path === '/');
@@ -363,6 +367,7 @@ export default function WorkspaceView({
         />
         <ChatBots.Provider value={bots}>
           <div className="workspace-frame">
+            <DropOSWorkspaceHeader path={path} name={session.user?.name ?? ''} />
             <div className="workspace-body">
               <main
                 id="workspace"
@@ -370,7 +375,7 @@ export default function WorkspaceView({
                 tabIndex={-1}
               >
                 {inSettings && <SettingsNav path={path} account={account} onNavigate={navigate} />}
-                {!inSettings && <PageHeader path={path} />}
+                {!inSettings && !dropos && <PageHeader path={path} />}
                 <Suspense fallback={<ChatSkeleton />}>
                   {(path === '/' || chatVisited) && (
                     <div className="chat-route chat-surface" hidden={path !== '/'}>

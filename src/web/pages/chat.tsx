@@ -65,6 +65,8 @@ import { PrivateEntryWorkspace } from '../components/private-entry';
 import { PhoneOfferCard } from '../components/phone-offer';
 import { BrandMark } from '../components/brand';
 import { BotAvatar, NodAvatar } from '../components/bot-avatar';
+import { DropOSChatWelcome } from '../components/dropos';
+import { isDropOSBrand } from '../lib/dropos';
 import { FeedbackLauncher } from '../components/feedback-discovery';
 import { Button, Notice } from '../components/ui';
 import type { ModelSelection } from '../../shared/models';
@@ -156,7 +158,8 @@ function atOrBefore(
   const difference = Date.parse(message.createdAt) - Date.parse(boundary.createdAt);
   return difference < 0 || (difference === 0 && message.id <= boundary.id);
 }
-function Welcome() {
+function Welcome({ onSelect }: { onSelect(text: string): void }) {
+  if (isDropOSBrand()) return <DropOSChatWelcome onSelect={onSelect} />;
   return (
     <div className="welcome">
       <NodAvatar size="xl" ground pokeable paused />
@@ -3234,7 +3237,11 @@ export function Chat({
               !welcoming &&
               !working &&
               !sending &&
-              (state.configuration.llmReady ? !chat && <Welcome /> : modelSetup)}
+              (state.configuration.llmReady
+                ? !chat && (
+                    <Welcome onSelect={(text) => void send(text, [], null, 'task_card')} />
+                  )
+                : modelSetup)}
             <div
               className="messages"
               role="log"

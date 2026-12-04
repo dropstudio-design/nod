@@ -21,14 +21,19 @@ import { botActivity, botPath, botsChanged, toast, type Bot } from '../lib/bots'
 import { clayRoles } from '../lib/clay-avatar';
 import {
   Blocks,
+  Brain,
+  CalendarClock,
   FileText,
+  Gauge,
   LoaderCircle,
   Plus,
   Send,
   Settings,
+  Vault,
   X,
   type IconComponent,
 } from './common-icons';
+import { isDropOSBrand } from '../lib/dropos';
 import { Tooltip } from './tooltip';
 import { NodAvatar, BotAvatar } from './bot-avatar';
 import { LiveLine } from './live-line';
@@ -320,6 +325,13 @@ const sidebarFootItems = sidebarItems.flatMap((item) => {
   const icon = sidebarIcons[item.path];
   return icon ? [{ ...item, icon }] : [];
 });
+const dropOSFootItems = [
+  { path: '/tasks', label: 'Work', icon: CalendarClock },
+  { path: '/apps', label: 'Connections', icon: Blocks },
+  { path: '/settings/memory', label: 'Memory', icon: Brain },
+  { path: '/usage', label: 'Usage', icon: Gauge },
+  { path: '/vault', label: 'Vault', icon: Vault },
+];
 
 export function BotNav({
   bots,
@@ -350,6 +362,7 @@ export function BotNav({
   onSettings(): void;
   rail?: boolean;
 }) {
+  const dropos = isDropOSBrand();
   const known = useRef<Set<string> | null>(null);
   const [fresh, setFresh] = useState<Set<string>>(new Set());
   const [menu, setMenu] = useState<{ bot: Bot; point: { x: number; y: number } }>();
@@ -414,7 +427,7 @@ export function BotNav({
         </Button>
       </div>
       <Tooltip
-        content={rail ? 'Nod' : undefined}
+        content={rail ? (dropos ? 'DropOS Nod' : 'Nod') : undefined}
         detail={nodLine || 'Ask me anything'}
         side="right"
         delay={500}
@@ -422,6 +435,7 @@ export function BotNav({
         <a
           href="/"
           className="bot-brand"
+          aria-label={dropos ? 'DropOS Nod' : 'Nod'}
           aria-current={mainActive ? 'page' : undefined}
           onClick={chatLink('/')}
         >
@@ -431,7 +445,7 @@ export function BotNav({
             bleed={navBleed}
           />
           <span className="bot-meta">
-            <span className="bot-name">Nod</span>
+            <span className="bot-name">{dropos ? 'DropOS Nod' : 'Nod'}</span>
             <span className={`bot-sub${nodUnread ? ' bot-sub-unread' : ''}`}>
               {nodWorking ? (
                 <LiveLine
@@ -523,7 +537,7 @@ export function BotNav({
         </>
       )}
       <div className="bot-foot">
-        {sidebarFootItems.map((item) => (
+        {(dropos ? dropOSFootItems : sidebarFootItems).map((item) => (
           <a
             key={item.path}
             href={item.path}

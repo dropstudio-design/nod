@@ -2,6 +2,8 @@ import { trackResize } from '../lib/track-resize';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { isEditingTarget, navigationShortcut } from '../lib/navigation';
 import { readUiPreference, writeUiPreference } from '../lib/ui-preferences';
+import { DropOSRailFooter } from './dropos';
+import { isDropOSBrand } from '../lib/dropos';
 
 const defaultWidth = 260;
 const minimumWidth = 240;
@@ -124,6 +126,7 @@ export function Sidebar({
         style={{ ['--sidebar-width' as string]: `${width}px` }}
       >
         {nav}
+        {isDropOSBrand() && <DropOSRailFooter />}
       </aside>
       <div
         className="sidebar-resize"

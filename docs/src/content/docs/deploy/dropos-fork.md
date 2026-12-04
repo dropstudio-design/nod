@@ -10,10 +10,11 @@ This repository is a small Apache-2.0 fork of `n8n-io/nod` for internal DropOS u
 ## DropOS patches
 
 - `NOD_FRAME_ANCESTORS` permits only explicitly listed HTTPS origins to frame Nod. The default remains blocked.
-- `?theme=dropos` selects the DropOS visual theme. Normal Nod presentation is unchanged.
+- `?theme=dropos` selects the DropOS command-console theme, including chat, work, connections, memory, Vault, usage, settings and onboarding. Normal Nod presentation is unchanged.
 - On a `dropstudio.design` host, `?embed=panel` hides Nod navigation for the DropOS agent panel. Other hosts cannot activate this mode.
+- An authenticated embedded workspace sends a versioned `nod:ready` message only to a verified HTTPS DropOS parent origin derived from its referrer. The parent also checks the exact Nod origin and iframe window.
 
-The DropOS parent and Nod must use HTTPS hosts belonging to the same site for cookies in the embedded panel. Cloudflare Access must allow both hosts. This mode does not bypass Nod's own authentication or trust checks.
+The DropOS parent and Nod must use HTTPS hosts belonging to the same site for cookies in the embedded panel. When framing is explicitly configured on a hosted HTTPS server, its access cookie uses `Secure; SameSite=None` so the browser can return that session inside the iframe. Other installations retain `SameSite=Strict`. Host, Origin and cross-site request checks remain in force. Cloudflare Access must allow both hosts. This mode does not bypass Nod's own authentication or trust checks.
 
 ## Update from upstream
 
