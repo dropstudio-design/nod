@@ -35,7 +35,8 @@ The library combines task guides in [`src/runtime/skills`](https://github.com/n8
 | Home and life             | Work                    | Mail, files and research |
 | ------------------------- | ----------------------- | ------------------------ |
 | `events-and-leisure`      | `business-finance`      | `calendar`               |
-| `family-admin`            | `customer-support`      | `data-and-spreadsheets`  |
+| `family-admin`            | `chinese-almanac`       | `data-and-spreadsheets`  |
+|                           | `customer-support`      |                          |
 | `food-and-groceries`      | `ecommerce-operations`  | `documents-and-forms`    |
 | `health-admin`            | `hiring-and-career`     | `files-and-knowledge`    |
 | `home-services`           | `project-operations`    | `inbox`                  |
