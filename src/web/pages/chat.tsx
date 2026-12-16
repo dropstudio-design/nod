@@ -3238,9 +3238,7 @@ export function Chat({
               !working &&
               !sending &&
               (state.configuration.llmReady
-                ? !chat && (
-                    <Welcome onSelect={(text) => void send(text, [], null, 'task_card')} />
-                  )
+                ? !chat && <Welcome onSelect={(text) => void send(text, [], null, 'task_card')} />
                 : modelSetup)}
             <div
               className="messages"

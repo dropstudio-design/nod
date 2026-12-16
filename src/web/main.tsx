@@ -18,10 +18,8 @@ import './components/connect-row.css';
 import './components/search-picker.css';
 import './components/action-menu.css';
 import './components/tooltip.css';
-import './dropos-tokens.css';
-import './dropos.css';
 
-initializeDropOSPresentation();
+const dropOSReady = initializeDropOSPresentation();
 
 let client: typeof import('./lib/analytics-client') | undefined;
 let surveysReady = false;
@@ -62,7 +60,7 @@ function updateAnalytics() {
 sessionStore.subscribe(updateAnalytics);
 updateAnalytics();
 
-void accessReady.finally(() =>
+void Promise.all([accessReady, dropOSReady]).finally(() =>
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <AppRoot>{(sessionState) => <App sessionState={sessionState} />}</AppRoot>

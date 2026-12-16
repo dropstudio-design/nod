@@ -27,5 +27,8 @@ export function initializeDropOSPresentation() {
   const embedded = query.get('embed') === 'panel' && isDropOSHost(window.location.hostname);
   const themed = embedded || query.get('theme') === 'dropos';
   if (embedded) document.documentElement.dataset.embed = 'panel';
-  if (themed) document.documentElement.dataset.brand = 'dropos';
+  if (themed) {
+    document.documentElement.dataset.brand = 'dropos';
+    return Promise.all([import('../dropos-tokens.css'), import('../dropos.css')]).then(() => {});
+  }
 }
