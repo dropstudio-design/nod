@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "n8n-as-code",
+  "version": "1.0.0",
+  "description": "Review workflow diffs and build reusable n8n tools on os-n8n.dropstudio.design.",
+  "license": "Apache-2.0",
+  "extensions": { "io.n8n.nod": { "app": "./io.n8n.nod/app.json" } },
+  "author": { "name": "DropStudio" }
+}

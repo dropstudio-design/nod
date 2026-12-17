@@ -5,6 +5,8 @@ description: Use only when the user names n8n, or continues work on an n8n workf
 
 # n8n
 
+For n8n-as-code, workflow diffs, workflows outside MCP visibility or building a reusable tool for yourself, read the n8n-as-code skill first. Use this MCP guide for execution or publishing, not for uploading n8nac decorator source.
+
 Work through the connected n8n MCP server. Its tools are named mcp__n8n__<tool>; load the ones you need with nod_tool_search and follow the server's own guide in your context for how to build, validate and test.
 
 - When the user names an existing workflow or Agent, find it and change it instead of building another.

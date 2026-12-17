@@ -46,3 +46,22 @@ export function appRequestHeaders(path: { auth: string; apiKeyHeader?: string },
     ? { [path.apiKeyHeader ?? 'X-API-Key']: token }
     : { Authorization: `Bearer ${token}` };
 }
+
+export function checkWorkflowRequest(method: string, relative: string, body: unknown) {
+  const [path] = relative.split('?');
+  const collection = path === 'workflows';
+  const item = /^workflows\/[a-zA-Z0-9_-]+$/.test(path);
+  if (method === 'GET' && (collection || item)) return;
+  if (
+    ((method === 'POST' && collection) || (method === 'PUT' && item)) &&
+    relative === path &&
+    body &&
+    typeof body === 'object' &&
+    Object.keys(body).length === 4 &&
+    ['name', 'nodes', 'connections', 'settings'].every((key) => Object.hasOwn(body, key))
+  )
+    return;
+  throw new Error(
+    'n8n as Code allows workflow reads, creation and updates only. Send only name, nodes, connections and settings for writes.',
+  );
+}

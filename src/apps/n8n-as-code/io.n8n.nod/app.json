@@ -1,0 +1,26 @@
+{
+  "$schema": "https://nod.n8n.io/docs/schemas/apps/v1/app.schema.json",
+  "displayName": "n8n as Code",
+  "icon": "./io.n8n.nod/icon.svg",
+  "categories": ["Automation"],
+  "connection": {
+    "type": "http",
+    "url": "https://os-n8n.dropstudio.design/api/v1",
+    "authentication": ["x-api-key"],
+    "apiKeyHeader": "X-N8N-API-KEY",
+    "hints": {
+      "token": "Use Settings → n8n API on os-n8n.dropstudio.design. Start with workflow list and read access where available. This is not your MCP token."
+    }
+  },
+  "prompts": [
+    "Review my email workflow with n8n-as-code and show the diff without saving to n8n.",
+    "Build yourself a reusable n8n tool that normalizes project names. Leave it as a draft."
+  ],
+  "requirements": [
+    "An n8n API key for os-n8n.dropstudio.design with access to the target workflows."
+  ],
+  "limitations": [
+    "Creating and updating workflows require write access. Updating a live workflow can affect future runs.",
+    "Use the n8n MCP connection to os-n8n.dropstudio.design for execution and publishing."
+  ]
+}

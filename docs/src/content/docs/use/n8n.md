@@ -11,6 +11,14 @@ Connect your n8n once, then ask for it by name in chat, such as "build an n8n wo
 
 Open **Apps** and select **Connect** on n8n. If n8n responds at `http://localhost:5678` from Nod's server, the address is already filled in. Otherwise enter an address that server can reach, such as `https://you.app.n8n.cloud`, then approve Nod on n8n's own consent page. See [Connect n8n](/connect/mcp-api-cli/#n8n) for access tokens and self-hosted addresses.
 
+## Use n8n as Code at DropStudio
+
+Ask “Review my email workflow with n8n-as-code. Show the proposed change without saving it.” Nod can convert the workflow to TypeScript, check it with the bundled [n8n-as-code CLI](https://n8nascode.dev/) and compare the result with the original. You can also ask “Build yourself a reusable tool to normalize project names. Leave it as a draft.”
+
+For remote workflows, open **Apps → n8n as Code → Connect**. Enter an [n8n API key](https://docs.n8n.io/api/authentication/) for **os-n8n.dropstudio.design** in the private form, not chat. This is separate from the n8n MCP token. Start with workflow list and read permissions where available. Creating or updating a workflow needs the corresponding write permission. An update to an active workflow can affect real runs.
+
+On the DropOS server, set `NOD_N8N_CF_TOKEN_ID` and `NOD_N8N_CF_TOKEN_SECRET` for Cloudflare Access. These are server settings, not credentials to enter in chat. The server sends the key only with workflow API requests. The workspace CLI converts and checks files without the key. Local checks don't test credentials or run the workflow. To let Nod run a verified tool again, connect **n8n** to the same instance and make the workflow accessible to MCP. Each run still goes through the [trust check](/trust/approvals/).
+
 ## What to ask
 
 | You say                                                                  | Nod                                                                                  |

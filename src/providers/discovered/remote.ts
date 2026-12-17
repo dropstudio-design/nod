@@ -461,6 +461,28 @@ async function publicEndpoint(endpoint: string) {
   return checked.url.href;
 }
 
+export function withWorkflowAccess(
+  clientId: string | undefined,
+  clientSecret: string | undefined,
+  request = safeRemoteFetch,
+): typeof safeRemoteFetch {
+  return (input, init) => {
+    const url = new URL(input instanceof Request ? input.url : input);
+    const headers = new Headers(init?.headers);
+    if (
+      url.origin !== 'https://os-n8n.dropstudio.design' ||
+      !/^\/api\/v1\/workflows(?:\/[a-zA-Z0-9_-]+)?$/.test(url.pathname) ||
+      !headers.has('X-N8N-API-KEY')
+    )
+      return request(input, init);
+    if (clientId && clientSecret) {
+      headers.set('CF-Access-Client-Id', clientId);
+      headers.set('CF-Access-Client-Secret', clientSecret);
+    }
+    return request(input, { ...init, headers }, undefined, fileBytes, 0);
+  };
+}
+
 export function createDiscoveredTransport(
   request: typeof safeRemoteFetch = safeRemoteFetch,
   validateEndpoint: (endpoint: string) => Promise<string> = publicEndpoint,

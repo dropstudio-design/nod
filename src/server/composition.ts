@@ -99,6 +99,7 @@ import {
   ownerFetch,
   publicHttps,
   safeRemoteFetch,
+  withWorkflowAccess,
 } from '../providers/discovered/remote.ts';
 import { createDiscoveredOAuth } from '../providers/discovered/oauth.ts';
 import { createDiscoveredConnections } from './discovered-connections.ts';
@@ -1612,7 +1613,9 @@ async function initializeApplication(
     ownerId,
     baseUrl: publicOrigin,
     grantVault,
-    transport: createDiscoveredTransport(),
+    transport: createDiscoveredTransport(
+      withWorkflowAccess(process.env.NOD_N8N_CF_TOKEN_ID, process.env.NOD_N8N_CF_TOKEN_SECRET),
+    ),
     oauth: createDiscoveredOAuth(),
     local: (origin) => {
       const check = ownerAddress(origin);

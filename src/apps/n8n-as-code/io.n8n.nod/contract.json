@@ -1,0 +1,8 @@
+{
+  "$schema": "https://nod.n8n.io/docs/schemas/apps/v1/contract.schema.json",
+  "type": "http",
+  "source": "https://docs.n8n.io/api/api-reference/",
+  "request": { "method": "GET", "path": "workflows?limit=1" },
+  "annotations": { "readOnlyHint": true },
+  "output": { "data": [{ "id": "sample", "name": "Example", "active": false }], "nextCursor": null }
+}

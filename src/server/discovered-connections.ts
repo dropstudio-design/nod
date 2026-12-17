@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { bundledApps, appAccessPath, type BundledApp } from './app-catalog.ts';
-import { appRequestUrl, appRequestHeaders } from './app-requests.ts';
+import { appRequestUrl, appRequestHeaders, checkWorkflowRequest } from './app-requests.ts';
 import { appEnvironmentNameSchema, appDefinitionSchema } from '../shared/app-definitions.ts';
 import { httpsDomain } from '../shared/managed-callback.ts';
 import { appAccessSchema } from './app-access.ts';
@@ -1594,7 +1594,9 @@ export async function createDiscoveredConnections(
     if (action === 'CONNECTED_HTTP') {
       if (path.kind !== 'http') throw error('Choose an HTTP access path.');
       const method = z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']).parse(args.method);
-      const url = target(path, z.string().parse(args.path));
+      const relative = z.string().parse(args.path);
+      const url = target(path, relative);
+      if (row.service === 'n8n-as-code') checkWorkflowRequest(method, relative, args.body);
       return { row, call: { kind: 'http' as const, path, method, url } };
     }
     if (action === 'CONNECTED_CLI') {

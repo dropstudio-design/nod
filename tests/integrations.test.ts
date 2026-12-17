@@ -69,6 +69,7 @@ import {
   ownerAddress,
   ownerFetch,
   safeRemoteFetch,
+  withWorkflowAccess,
 } from '../src/providers/discovered/remote.ts';
 import { createAgentRuntime } from '../src/runtime/index.ts';
 import { createDiscoveredOAuth } from '../src/providers/discovered/oauth.ts';
@@ -95,7 +96,7 @@ import { appAccessPath, bundledApps, loadAppCatalog } from '../src/server/app-ca
 import { appAccessSchema } from '../src/server/app-access.ts';
 import { checkAppContract } from '../scripts/check-apps.ts';
 import { createApp, type CreateAppOptions } from '../scripts/create-app.ts';
-import { appRequestUrl } from '../src/server/app-requests.ts';
+import { appRequestUrl, checkWorkflowRequest } from '../src/server/app-requests.ts';
 import { createSkillLibrary } from '../src/providers/pi/skills.ts';
 import {
   appDefinitionSchema,
@@ -1260,6 +1261,55 @@ test('published app schemas reject unsupported definitions with the runtime vali
     assert.equal(appContractSchema.safeParse(invalid).success, false);
     assert.equal(editorContract.Check(invalid), false);
   }
+});
+
+test('workflow machine credentials stay on the DropOS workflow API without redirects', async () => {
+  const app = bundledApps.get('n8n-as-code')!;
+  assert(app.kind === 'http');
+  const endpoint = appRequestUrl(app.endpoint, app.contract.request.path);
+  const request = withWorkflowAccess(
+    'synthetic-id',
+    'synthetic-secret',
+    async (input, init, _dependencies, _bytes, redirects) => {
+      const headers = new Headers(init?.headers);
+      const allowed =
+        String(input) === 'https://os-n8n.dropstudio.design/api/v1/workflows?limit=1' &&
+        headers.has('X-N8N-API-KEY');
+      assert.equal(headers.get('CF-Access-Client-Id'), allowed ? 'synthetic-id' : null);
+      assert.equal(headers.get('CF-Access-Client-Secret'), allowed ? 'synthetic-secret' : null);
+      if (allowed) assert.equal(redirects, 0);
+      return Response.json({ access: allowed });
+    },
+  );
+  const transport = createDiscoveredTransport(request);
+  const key = { [app.apiKeyHeader!]: 'synthetic-key' };
+  assert.deepEqual(await transport.http(endpoint, key, 'GET'), {
+    status: 200,
+    body: { access: true },
+  });
+  await transport.http(endpoint, {}, 'GET');
+  await transport.http('https://other.example.org/api/v1/workflows?limit=1', key, 'GET');
+  await transport.http('https://os-n8n.dropstudio.design/api/v1/credentials', key, 'GET');
+});
+
+test('n8n as Code limits REST calls to workflow reads and definition writes', () => {
+  const definition = { name: 'Sample', nodes: [], connections: {}, settings: {} };
+  checkWorkflowRequest('GET', 'workflows?limit=1', undefined);
+  checkWorkflowRequest('GET', 'workflows/sample-1', undefined);
+  checkWorkflowRequest('POST', 'workflows', definition);
+  checkWorkflowRequest('PUT', 'workflows/sample-1', definition);
+  for (const [method, path] of [
+    ['GET', 'credentials'],
+    ['GET', 'workflows/%2Fcredentials'],
+    ['DELETE', 'workflows/sample'],
+    ['POST', 'workflows/sample/activate'],
+    ['PUT', 'workflows/sample?activate=true'],
+  ])
+    assert.throws(() => checkWorkflowRequest(method, path, definition), /workflow reads/);
+  assert.throws(
+    () => checkWorkflowRequest('POST', 'workflows', { ...definition, active: true }),
+    /settings/,
+  );
 });
 
 test('every shipped app passes the required offline connection contract suite', async (t) => {
