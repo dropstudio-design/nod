@@ -131,10 +131,6 @@
   padding-top: 0;
 }
 
-:root[data-embed='panel'] .chat-page .conversation-scroll {
-  padding-top: 16px;
-}
-
 :root[data-embed='panel'] .account-settings {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -415,8 +411,23 @@
   padding-inline: 32px;
 }
 
-:root[data-brand='dropos'] .chat-page .conversation-scroll {
-  padding-top: 16px;
+:root[data-brand='dropos'] .chat-top {
+  position: relative;
+  inset: auto;
+  flex: none;
+  margin: 12px 16px 0;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+:root[data-brand='dropos'] .chat-top-tools {
+  position: static;
+  flex: none;
+}
+
+:root[data-brand='dropos'] .chat-surface .chat-page .conversation-scroll {
+  padding-top: 8px;
+  mask-image: none;
 }
 
 :root[data-brand='dropos'] .chat-page .message-user .message-content {
@@ -480,7 +491,18 @@
   letter-spacing: 0.06em;
 }
 
+:root[data-brand='dropos'] .conversation-column:has(> .dropos-welcome) {
+  height: 100%;
+}
+
+:root[data-brand='dropos'] .dropos-welcome + .messages {
+  flex: none;
+  padding: 0;
+}
+
 :root[data-brand='dropos'] .dropos-welcome {
+  flex: 1;
+  overflow-y: auto;
   width: 100%;
   padding: 24px 0 48px;
 }
@@ -723,46 +745,58 @@
   }
 }
 
-@media (max-width: 640px) {
+:root[data-brand='dropos'] .bot-nav {
+  --foreground: var(--dropos-night-text);
+  --muted-foreground: var(--dropos-muted-night);
+  --text-secondary: var(--dropos-night-text);
+  --surface-inset: var(--dropos-night-panel);
+}
+
+:root[data-brand='dropos'] .bot-foot-item,
+:root[data-brand='dropos'] .bot-top .button {
+  color: var(--dropos-night-text);
+  border-radius: 0;
+}
+
+:root[data-brand='dropos'] .bot-foot-item:is(:hover, [aria-current='page']),
+:root[data-brand='dropos'] .bot-top .button:hover {
+  background: var(--dropos-night-panel);
+  color: var(--dropos-hot);
+}
+
+@media (max-width: 760px) {
   :root[data-brand='dropos'] .app-shell .sidebar {
     width: 100%;
-    height: 56px;
     min-height: 56px;
     flex: none;
-    padding: calc(4px + env(safe-area-inset-top)) 12px 4px;
-    overflow: visible;
+    padding: calc(6px + env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 6px
+      max(8px, env(safe-area-inset-left));
     border-right: 0;
     border-bottom: 1px solid var(--dropos-night-line);
   }
-  :root[data-brand='dropos'] .app-shell .sidebar > .sidebar-header,
-  :root[data-brand='dropos'] .app-shell .main-nav,
-  :root[data-brand='dropos'] .app-shell .sidebar-bottom,
-  :root[data-brand='dropos'] .app-shell .dropos-rail-footer {
+  :root[data-brand='dropos'] .dropos-rail-footer {
     display: none;
   }
-  :root[data-brand='dropos'] .app-shell .mobile-top-bar {
-    display: flex;
+  :root[data-brand='dropos'] .bot-nav {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 4px;
   }
-  :root[data-brand='dropos'] .sidebar::after {
-    background-size: 216px 320px;
+  :root[data-brand='dropos'] .bot-foot {
+    flex-direction: row;
+    justify-content: space-between;
+    flex: 1 0 auto;
   }
-  :root[data-brand='dropos'] .mobile-chat-link,
-  :root[data-brand='dropos'] .mobile-menu-trigger {
-    border-radius: 0;
-    color: var(--dropos-night-text);
+  :root[data-brand='dropos'] .bot-nav:has(.bot-list) .bot-foot {
+    flex-basis: 100%;
   }
-  :root[data-brand='dropos'] .mobile-chat-link .brand-glyph {
-    color: var(--dropos-hot);
+  :root[data-brand='dropos'] .bot-foot-item {
+    height: 44px;
+    flex: 1 0 40px;
   }
-  :root[data-brand='dropos'] .mobile-sheet {
-    border-radius: 0;
-    background: var(--dropos-night);
-    color: var(--dropos-night-text);
-  }
-  :root[data-brand='dropos'] .mobile-section,
-  :root[data-brand='dropos'] .mobile-sheet-actions button {
-    color: var(--dropos-night-text);
-  }
+}
+
+@media (max-width: 640px) {
   :root[data-brand='dropos'] .dropos-workspace-header {
     min-height: 100px;
     padding: 20px 16px 16px;
@@ -788,7 +822,7 @@
     font-size: 23px;
   }
   :root[data-brand='dropos'] .dropos-welcome {
-    padding-top: 12px;
+    padding: 8px 0 12px;
   }
   :root[data-brand='dropos'] .dropos-suggestion {
     min-height: 88px;
